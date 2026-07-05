@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Sidebar } from "@/components/Sidebar";
-import { Inter, Outfit } from "next/font/google";
+import { Outfit } from "next/font/google";
+import RegisterSW from './register-sw';
 
 const outfit = Outfit({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "ClaimTrack | Ceramic Claims Management",
   description: "Advanced tracking system for ceramic tiles claims",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport = {
+  themeColor: "#0d4f4a",
 };
 
 export default function RootLayout({
@@ -17,7 +27,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={outfit.className}>
+      <head>
+        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+      </head>
       <body className="flex min-h-screen bg-background antialiased">
+        <RegisterSW />
         <Sidebar />
         <div className="flex-1 flex flex-col min-h-screen">
           <header className="h-16 border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10 flex items-center justify-between px-8">
